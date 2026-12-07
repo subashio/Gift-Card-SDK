@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Drop-in overlay</title></head>
+<body style="font-family:system-ui;padding:40px">
+  <h1>My banking app</h1>
+  <button id="go" style="padding:12px 20px;font-size:16px">Open gift card store</button>
+  <script src="../dist/pixller.min.js"></script>
+  <script>
+    PixllerGift.init({ tenantId: "demo", environment: "sandbox", locale: "en", theme: { mode: "auto" } });
+    document.getElementById("go").onclick = () => PixllerGift.open({ screen: "store" }); // full-screen overlay
+  </script>
+</body></html>

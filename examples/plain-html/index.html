@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PQR Rewards – Gift Cards</title>
+  <style>body{margin:0;font-family:system-ui,sans-serif}</style>
+</head>
+<body>
+  <!-- PQR Rewards: a normal HTML site. One script tag, no build step. -->
+  <div id="gift-store"></div>
+
+  <!-- In production: <script src="https://cdn.jsdelivr.net/npm/@pixller/web-sdk"></script> -->
+  <script src="../../dist/pixller.min.js"></script>
+  <script>
+    PixllerGift.init({
+      tenantId: "pqr-rewards",
+      environment: "sandbox",              // no apiBaseUrl => built-in simulator, works offline
+      theme: {
+        brand: { name: "PQR Rewards" },
+        colors: { primary: "#e11d48", accent: "#ffe4e6" },
+        content: { heroTitle: "Spend your PQR points on what you love" },
+      },
+      onOrderCreated: (o) => console.log("order", o.id),
+      onCardIssued: (v) => console.log("issued", v),
+    });
+
+    // Production: your server calls POST /v1/sessions and hands the short-lived token to the page.
+    // PixllerGift.setSession(token, () => fetch("/api/pixller-session").then((r) => r.text()));
+
+    PixllerGift.mount("#gift-store");
+  </script>
+</body>
+</html>
